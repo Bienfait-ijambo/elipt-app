@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package auth;
+
+// AuthService gRPC contract.
+// The AuthService implements AuthService service.
+// The FinanceService consumes it to validate JWT tokens issued by AuthService.
+service AuthService {
+  // Validates a JWT access token and returns the decoded user payload.
+  // Used by other microservices (e.g. FinanceService) to protect their endpoints.
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool   valid      = 1;
+  string userId     = 2;
+  string email      = 3;
+  string message    = 4; // error description when valid == false
+}

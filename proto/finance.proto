@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package finance;
+
+// FinanceService gRPC contract.
+// Reserved for inter-service finance events (e.g. pub/sub notifications,
+// cross-service budget queries). The HTTP REST API is the primary surface.
+service FinanceService {
+  // Health check used by other services / orchestrators.
+  rpc Ping (PingRequest) returns (PingResponse);
+}
+
+message PingRequest {
+  string message = 1;
+}
+
+message PingResponse {
+  string message = 1;
+  bool   ok      = 2;
+}

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent memory (keep tracked, but ignore graph artifacts)
+.agent/graph.json
+.agent/embeddings.json
+
+# Coverage
+coverage/
+*.lcov
+
+# Compiled proto (if generated locally)
+*.pb.go
